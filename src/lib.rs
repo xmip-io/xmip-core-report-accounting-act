@@ -23,6 +23,7 @@ use report::{Action, Finding, Installation, Regulation, Requirement};
 use report_safeguard::{Duty, Retained};
 
 /// Bokföringslagen.
+#[derive(Clone, Copy, Debug)]
 pub struct AccountingAct;
 
 const REQUIREMENTS: &[&dyn Requirement] = &[
@@ -98,7 +99,7 @@ impl Requirement for WhereKept {
         "7 kap. 2 och 3 a §§ bokföringslagen (1999:1078)"
     }
 
-    fn probe(&self, installation: &dyn Installation) -> Finding {
+    fn probe<'a>(&'a self, installation: &'a dyn Installation) -> Finding<'a> {
         let kept = Kept::of(installation);
         let mut behind = kept.servers;
         if !kept.listed.is_empty() {

@@ -20,7 +20,7 @@
 
 use report::kept::Kept;
 use report::{Action, Finding, Installation, Regulation, Requirement};
-use report_safeguard::{Duty, Retained};
+use report_safeguard::Duty;
 
 /// Bokföringslagen.
 #[derive(Clone, Copy, Debug)]
@@ -37,12 +37,14 @@ const REQUIREMENTS: &[&dyn Requirement] = &[
         action: "Keep each accounting record Xmip carries in the form it had when it arrived, \
                  by a Stream that delivers it unchanged to the organization's archive.",
     },
-    &Retained {
+    &Duty {
         name: "Kept seven years",
         citation: "7 kap. 2 § bokföringslagen (1999:1078)",
-        asks: "7 kap. 2 § bokföringslagen asks the accounting records kept through the seventh \
-               year after the end of the calendar year in which the fiscal year closed.",
-        keep: "Keep the accounting records Xmip carries for that time in the organization's \
+        says: "7 kap. 2 § bokföringslagen asks the accounting records kept through the seventh \
+               year after the end of the calendar year in which the fiscal year closed. Xmip \
+               carries them, and its audit is no accounting archive, however long [retention] \
+               keeps it.",
+        action: "Keep the accounting records Xmip carries for that time in the organization's \
                archive.",
     },
     &WhereKept,
